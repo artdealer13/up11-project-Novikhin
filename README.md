@@ -10,7 +10,7 @@
 - Инструмент: pgAdmin 4, сервер Local / localhost
 
 Точка входа в GUI: меню «Пуск» → pgAdmin 4.  
-Точка входа в скрипты: `python run_lab.py 13`  
+Точка входа в скрипты: `python run_lab.py 15`  
 ER-диаграммы: `docs/ERD_mir_chasov.drawio`, `docs/ERD_knizhny_dom.drawio`  
 Проверка ER (пара 10): `docs/08_erd_check.md`  
 Сопоставление требований (пара 14): `docs/11_mapping.md`, файлы `data/import/`
@@ -21,7 +21,7 @@ ER-диаграммы: `docs/ERD_mir_chasov.drawio`, `docs/ERD_knizhny_dom.drawi
 2. Из этой папки:
 
 ```
-python run_lab.py 13
+python run_lab.py 15
 ```
 
 | Пара | База | Тема |
@@ -39,6 +39,7 @@ python run_lab.py 13
 | 12 | products_db | таблица товаров, CHECK цены, FK |
 | 13 | stock_db | таблица остатков, CHECK количества, FK |
 | 14 | — | сопоставление требований и файлов импорта |
+| 15 | orders_db | роли, пользователи, заказы, FOREIGN KEY |
 
 С пары 5 тетради — `workbooks/`, SQL — `src/db/`, скриншоты — `screenshots/`. Пара 6: `docs/05_analysis.md` и Draw.io в `docs/diagrams/`.
 
