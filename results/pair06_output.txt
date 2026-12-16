@@ -1,0 +1,67 @@
+===== 05_create_db.sql (postgres) =====
+DROP DATABASE
+CREATE DATABASE
+psql:C:/Works/new-practice/project/src/db/05_create_db.sql:3: ЗАМЕЧАНИЕ:  база данных "domain_db" не существует, пропускается
+
+===== 05_domain.sql (domain_db) =====
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 3
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 3
+INSERT 0 3
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+ table_schema | table_name  
+--------------+-------------
+ bookshop     | books
+ bookshop     | formats
+ bookshop     | genres
+ bookshop     | order_items
+ bookshop     | orders
+ bookshop     | roles
+ bookshop     | stock
+ bookshop     | users
+ watches      | categories
+ watches      | order_items
+ watches      | orders
+ watches      | products
+ watches      | roles
+ watches      | sizes
+ watches      | stock
+ watches      | users
+(16 �����)
+
+       title        |      genre       |     author      | quantity | format  
+--------------------+------------------+-----------------+----------+---------
+ Война и мир        | Русская классика | Л. Н. Толстой   |        5 | твёрдый
+ Мастер и Маргарита | Русская классика | М. А. Булгаков  |        8 | твёрдый
+ Айболит            | Детская          | К. И. Чуковский |       15 | мягкий
+(3 ������)
+

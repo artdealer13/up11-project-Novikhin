@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="books" name="Книжный дом">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="role" value="Роль" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="genre" value="Жанр" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="fmt" value="Формат" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" value="Пользователь" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="book" value="Книга" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="280" y="180" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="stock" value="Остаток" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="520" y="180" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="ord" value="Заказ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="item" value="Состав заказа" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="280" y="320" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="1:N" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="role" target="user">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="1:N" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="genre" target="book">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="1:N" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="book" target="stock">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="1:N" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="fmt" target="stock">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="1:N" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="user" target="ord">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="1:N" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="ord" target="item">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="1:N" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="book" target="item">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
