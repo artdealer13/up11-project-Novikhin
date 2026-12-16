@@ -1,0 +1,188 @@
+===== pair04_01_create_db.sql (postgres) =====
+DROP DATABASE
+CREATE DATABASE
+psql:C:/Works/new-practice/project/sql/pair04_01_create_db.sql:3: ЗАМЕЧАНИЕ:  база данных "constraints_db" не существует, пропускается
+
+===== pair04_02_constraints.sql (constraints_db) =====
+CREATE TABLE
+INSERT 0 3
+ id |     name      |      email       
+----+---------------+------------------
+  1 | Иванов Иван   | ivanov@mail.ru
+  2 | Петров Пётр   | petrov@mail.ru
+  3 | Сидорова Анна | sidorova@mail.ru
+(3 ������)
+
+DO
+CREATE TABLE
+DO
+INSERT 0 1
+ id |    name     |  price  
+----+-------------+---------
+  2 | Война и мир | 1500.00
+(1 ������)
+
+CREATE TABLE
+INSERT 0 2
+ id |    name     |     email      
+----+-------------+----------------
+  1 | Иванов Иван | ivanov@mail.ru
+  2 | Петров Пётр | petrov@mail.ru
+(2 ������)
+
+DO
+CREATE TABLE
+INSERT 0 1
+ id | order_date | status | total 
+----+------------+--------+-------
+  1 | 2026-12-16 | новый  |  0.00
+(1 ������)
+
+psql:C:/Works/new-practice/project/sql/pair04_02_constraints.sql:23: ЗАМЕЧАНИЕ:  PRIMARY KEY отклонил дубликат id=1: повторяющееся значение ключа нарушает ограничение уникальности "users_pkey"
+psql:C:/Works/new-practice/project/sql/pair04_02_constraints.sql:38: ЗАМЕЧАНИЕ:  NOT NULL отклонил INSERT без name: значение NULL в столбце "name" отношения "products" нарушает ограничение NOT NULL
+psql:C:/Works/new-practice/project/sql/pair04_02_constraints.sql:62: ЗАМЕЧАНИЕ:  UNIQUE отклонил повтор email: повторяющееся значение ключа нарушает ограничение уникальности "clients_email_key"
+
+===== pair04_03_independent.sql (constraints_db) =====
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ id |      name      | age |      email       |  city  
+----+----------------+-----+------------------+--------
+  1 | Новихин Максим |  20 | novikhin@mail.ru | Москва
+(1 ������)
+
+ id |       title        |     author     | year |  price  
+----+--------------------+----------------+------+---------
+  1 | Мастер и Маргарита | М. А. Булгаков | 1967 | 1200.00
+(1 ������)
+
+ id |     name     |   position    |  salary  | hire_date  
+----+--------------+---------------+----------+------------
+  1 | Орлова Е. П. | преподаватель | 80000.00 | 2026-12-16
+(1 ������)
+
+ id | name 
+----+------
+  1 | ИТ
+(1 ������)
+
+ id |  name  | department_id 
+----+--------+---------------
+  1 | Иванов |             1
+(1 ������)
+
+
+===== pair04_04_levels.sql (constraints_db) =====
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+ id |     name     |      email      
+----+--------------+-----------------
+  1 | Иванов Иван  | ivanov@mail.ru
+  2 | Петрова Анна | petrova@mail.ru
+(2 ������)
+
+ id | customer_id | order_date | status |  total  
+----+-------------+------------+--------+---------
+  1 |           1 | 2026-12-16 | новый  | 3000.00
+(1 ������)
+
+ id | order_id | product_name | quantity |  price  
+----+----------+--------------+----------+---------
+  1 |        1 | Война и мир  |        2 | 1500.00
+(1 ������)
+
+DO
+DO
+DO
+DO
+INSERT 0 1
+ id | customer_id | order_date | status |  total  
+----+-------------+------------+--------+---------
+  1 |           1 | 2026-12-16 | новый  | 3000.00
+  3 |           2 | 2026-12-16 | новый  |    0.00
+(2 ������)
+
+psql:C:/Works/new-practice/project/sql/pair04_04_levels.sql:112: ЗАМЕЧАНИЕ:  FK отклонил customer_id=999: INSERT или UPDATE в таблице "orders" нарушает ограничение внешнего ключа "orders_customer_id_fkey"
+psql:C:/Works/new-practice/project/sql/pair04_04_levels.sql:121: ЗАМЕЧАНИЕ:  UNIQUE отклонил email: повторяющееся значение ключа нарушает ограничение уникальности "customers_email_key"
+psql:C:/Works/new-practice/project/sql/pair04_04_levels.sql:131: ЗАМЕЧАНИЕ:  CHECK отклонил отрицательную цену: новая строка в отношении "order_items" нарушает ограничение-проверку "order_items_price_check"
+psql:C:/Works/new-practice/project/sql/pair04_04_levels.sql:140: ЗАМЕЧАНИЕ:  NOT NULL отклонил name=NULL: значение NULL в столбце "name" отношения "customers" нарушает ограничение NOT NULL
+
+===== pair04_05_library.sql (constraints_db) =====
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 5
+INSERT 0 5
+INSERT 0 5
+ id |  name  |      city       
+----+--------+-----------------
+  1 | АСТ    | Москва
+  2 | Эксмо  | Москва
+  3 | Азбука | Санкт-Петербург
+  4 | Питер  | Санкт-Петербург
+  5 | Дрофа  | Москва
+(5 �����)
+
+ id |       title        |      isbn       | year | publisher_id 
+----+--------------------+-----------------+------+--------------
+  1 | Мастер и Маргарита | 978-5-17-000001 | 1967 |            1
+  2 | Властелин колец    | 978-5-17-000002 | 1954 |            2
+  3 | Айболит            | 978-5-17-000003 | 1929 |            3
+  4 | 1984               | 978-5-17-000004 | 1949 |            4
+  5 | Код да Винчи       | 978-5-17-000005 | 2003 |            5
+(5 �����)
+
+ id | book_id | inventory_no |  status   
+----+---------+--------------+-----------
+  1 |       1 | INV-001      | в наличии
+  2 |       2 | INV-002      | в наличии
+  3 |       3 | INV-003      | в наличии
+  4 |       4 | INV-004      | в наличии
+  5 |       5 | INV-005      | в наличии
+(5 �����)
+
+DO
+DO
+DO
+INSERT 0 1
+ inventory_no |  status   
+--------------+-----------
+ INV-006      | в наличии
+(1 ������)
+
+DO
+DO
+psql:C:/Works/new-practice/project/sql/pair04_05_library.sql:56: ЗАМЕЧАНИЕ:  PK издателя: повторяющееся значение ключа нарушает ограничение уникальности "publishers_pkey"
+psql:C:/Works/new-practice/project/sql/pair04_05_library.sql:65: ЗАМЕЧАНИЕ:  NOT NULL издателя: значение NULL в столбце "name" отношения "publishers" нарушает ограничение NOT NULL
+psql:C:/Works/new-practice/project/sql/pair04_05_library.sql:74: ЗАМЕЧАНИЕ:  UNIQUE издателя: повторяющееся значение ключа нарушает ограничение уникальности "publishers_name_key"
+psql:C:/Works/new-practice/project/sql/pair04_05_library.sql:87: ЗАМЕЧАНИЕ:  CHECK года: новая строка в отношении "catalog_books" нарушает ограничение-проверку "catalog_books_year_check"
+psql:C:/Works/new-practice/project/sql/pair04_05_library.sql:97: ЗАМЕЧАНИЕ:  FK издателя 999: INSERT или UPDATE в таблице "catalog_books" нарушает ограничение внешнего ключа "catalog_books_publisher_id_fkey"

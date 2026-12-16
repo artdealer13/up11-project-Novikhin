@@ -1,4 +1,4 @@
-# УП.11, пара 2 — установка PostgreSQL
+# УП.11 — PostgreSQL и SQL
 
 Студент: Максим Новихин, группа ЗИП-1-24, вариант 13 (книги).  
 Репозиторий: https://github.com/artdealer13/up11-project-Novikhin
@@ -10,7 +10,7 @@
 - Инструмент: pgAdmin 4, сервер Local / localhost
 
 Точка входа в GUI: меню «Пуск» → pgAdmin 4.  
-Точка входа в скрипты: `python run_lab.py`
+Точка входа в скрипты: `python run_lab.py 4`
 
 ## Как прогнать лабораторную
 
@@ -18,10 +18,16 @@
 2. Из этой папки:
 
 ```
-python run_lab.py
+python run_lab.py 2
+python run_lab.py 3
+python run_lab.py 4
 ```
 
-Скрипт вызывает `psql`, создаёт `shop_db`, `library_db`, `company_db` и пишет вывод в `results/pair02_output.txt`. Учебная `test_db` создаётся и затем удаляется.
+| Пара | База | Тема |
+|------|------|------|
+| 2 | shop_db, library_db, company_db | установка PostgreSQL, базовый SQL |
+| 3 | practice_db | SELECT, WHERE, ORDER BY |
+| 4 | constraints_db | CREATE TABLE и ограничения |
 
 ## Файлы SQL
 
