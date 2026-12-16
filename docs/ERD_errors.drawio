@@ -1,0 +1,13 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="erd" name="Ошибки">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="products" value="&lt;b&gt;products&lt;/b&gt;&lt;hr&gt;product_id&lt;br&gt;name&lt;br&gt;price&lt;br&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="220" height="102" as="geometry"/></mxCell>
+        <mxCell id="orders" value="&lt;b&gt;orders&lt;/b&gt;&lt;hr&gt;PK order_id&lt;br&gt;order_date&lt;br&gt;user_id&lt;br&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1"><mxGeometry x="360" y="40" width="220" height="102" as="geometry"/></mxCell>
+        <mxCell id="замечания" value="&lt;b&gt;замечания&lt;/b&gt;&lt;hr&gt;нет PK у products&lt;br&gt;user_id без таблицы users&lt;br&gt;таблицы изолированы&lt;br&gt;нет FK и линии связи&lt;br&gt;нужен order_items (M:N)&lt;br&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1"><mxGeometry x="40" y="220" width="220" height="138" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

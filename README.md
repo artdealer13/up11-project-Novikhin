@@ -11,7 +11,8 @@
 
 Точка входа в GUI: меню «Пуск» → pgAdmin 4.  
 Точка входа в скрипты: `python run_lab.py 8`  
-ER-диаграммы: `docs/ERD_mir_chasov.drawio`, `docs/ERD_knizhny_dom.drawio`
+ER-диаграммы: `docs/ERD_mir_chasov.drawio`, `docs/ERD_knizhny_dom.drawio`  
+Проверка ER (пара 10): `docs/08_erd_check.md`
 
 ## Как прогнать лабораторную
 
@@ -32,6 +33,7 @@ python run_lab.py 8
 | 7 | normalization_db | нормализация до 3НФ |
 | 8 | analysis_db | анализ шести схем |
 | 9 | — | ER-диаграмма Draw.io, PK и FK |
+| 10 | — | сохранение ER в PDF, проверка PK/FK |
 
 С пары 5 тетради — `workbooks/`, SQL — `src/db/`, скриншоты — `screenshots/`. Пара 6: `docs/05_analysis.md` и Draw.io в `docs/diagrams/`.
 
