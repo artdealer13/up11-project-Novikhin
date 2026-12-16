@@ -1,0 +1,188 @@
+===== 10_create_db.sql (postgres) =====
+DROP DATABASE
+CREATE DATABASE
+psql:C:/Works/new-practice/project/src/db/10_create_db.sql:3: ЗАМЕЧАНИЕ:  база данных "stock_db" не существует, пропускается
+
+===== 10_stock_items.sql (stock_db) =====
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 2
+ category_id |   name   
+-------------+----------
+           1 | Наручные
+           2 | Спорт
+(2 ������)
+
+ size_id | value 
+---------+-------
+       1 |  38.0
+       2 |  39.0
+       3 |  40.0
+(3 ������)
+
+ product_id | category_id |      name       |  price   
+------------+-------------+-----------------+----------
+          1 |           1 | Часы «Классика» | 15000.00
+          2 |           2 | Часы «Спорт»    |  5000.00
+(2 ������)
+
+CREATE TABLE
+  column_name  | data_type | is_nullable 
+---------------+-----------+-------------
+ stock_item_id | integer   | NO
+ product_id    | integer   | YES
+ size_id       | integer   | YES
+ quantity      | integer   | YES
+(4 ������)
+
+           conname           |                        definition                        
+-----------------------------+----------------------------------------------------------
+ stock_items_pkey            | PRIMARY KEY (stock_item_id)
+ stock_items_product_id_fkey | FOREIGN KEY (product_id) REFERENCES products(product_id)
+ stock_items_quantity_check  | CHECK ((quantity >= 0))
+ stock_items_size_id_fkey    | FOREIGN KEY (size_id) REFERENCES sizes(size_id)
+(4 ������)
+
+INSERT 0 5
+ stock_item_id | product_id | size_id | quantity 
+---------------+------------+---------+----------
+             1 |          1 |       1 |        5
+             2 |          1 |       2 |        3
+             3 |          1 |       3 |        7
+             4 |          2 |       1 |       10
+             5 |          2 |       2 |        0
+(5 �����)
+
+DO
+INSERT 0 1
+INSERT 0 1
+DO
+DO
+INSERT 0 1
+ stock_item_id | product_id | size_id | quantity 
+---------------+------------+---------+----------
+             1 |          1 |       1 |        5
+             2 |          1 |       2 |        3
+             3 |          1 |       3 |        7
+             4 |          2 |       1 |       10
+             5 |          2 |       2 |        0
+             7 |          2 |       3 |        0
+             8 |          1 |       1 |      100
+            11 |          2 |       3 |        4
+(8 �����)
+
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 5
+ stock_id | book_id | format_id | quantity 
+----------+---------+-----------+----------
+        1 |       1 |         1 |       10
+        2 |       1 |         2 |        5
+        3 |       2 |         1 |        8
+        4 |       2 |         2 |        3
+        5 |       3 |         1 |        0
+(5 �����)
+
+DO
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 1
+ stock_item_id | product_id | quantity 
+---------------+------------+----------
+             1 |          1 |       12
+(1 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 1
+ stock_item_id | product_id | size_id | quantity 
+---------------+------------+---------+----------
+             1 |          2 |       1 |        6
+(1 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 1
+ stock_item_id | product_id | size_id | quantity | reserved 
+---------------+------------+---------+----------+----------
+             1 |          1 |       2 |        9 |        2
+(1 ������)
+
+DO
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 2
+ shelf_item_id | textbook_id | quantity | damaged 
+---------------+-------------+----------+---------
+             1 |           1 |       12 |       1
+             2 |           2 |        8 |       0
+(2 ������)
+
+psql:C:/Works/new-practice/project/src/db/10_stock_items.sql:77: ЗАМЕЧАНИЕ:  CHECK отклонил quantity=-5: новая строка в отношении "stock_items" нарушает ограничение-проверку "stock_items_quantity_check"
+psql:C:/Works/new-practice/project/src/db/10_stock_items.sql:91: ЗАМЕЧАНИЕ:  FK отклонил product_id=999: INSERT или UPDATE в таблице "stock_items" нарушает ограничение внешнего ключа "stock_items_product_id_fkey"
+psql:C:/Works/new-practice/project/src/db/10_stock_items.sql:101: ЗАМЕЧАНИЕ:  FK отклонил size_id=999: INSERT или UPDATE в таблице "stock_items" нарушает ограничение внешнего ключа "stock_items_size_id_fkey"
+psql:C:/Works/new-practice/project/src/db/10_stock_items.sql:154: ЗАМЕЧАНИЕ:  CHECK отклонил bookshop.stock quantity=-1: новая строка в отношении "stock" нарушает ограничение-проверку "stock_quantity_check"
+psql:C:/Works/new-practice/project/src/db/10_stock_items.sql:207: ЗАМЕЧАНИЕ:  CHECK отклонил reserved=-1: новая строка в отношении "stock_items" нарушает ограничение-проверку "stock_items_reserved_check"
+
+===== homework_13.sql (stock_db) =====
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 5
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 3
+INSERT 0 2
+INSERT 0 5
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 3
+INSERT 0 2
+INSERT 0 5
+ stock_item_id | watch_id | size_id | quantity 
+---------------+----------+---------+----------
+             1 |        1 |       1 |        5
+             2 |        1 |       2 |        3
+             3 |        1 |       3 |        7
+             4 |        2 |       1 |       10
+             5 |        2 |       2 |        0
+(5 �����)
+
+ stock_item_id | book_id | format_id | quantity 
+---------------+---------+-----------+----------
+             1 |       1 |         1 |       10
+             2 |       1 |         2 |        5
+             3 |       2 |         1 |        8
+             4 |       2 |         2 |        3
+             5 |       3 |         1 |        0
+(5 �����)
+
+ stock_item_id | gadget_id | color_id | quantity 
+---------------+-----------+----------+----------
+             1 |         1 |        1 |       15
+             2 |         1 |        2 |       10
+             3 |         2 |        1 |        5
+             4 |         2 |        2 |        8
+             5 |         3 |        1 |        0
+(5 �����)
+
+DO
+DO
+DO
+psql:C:/Works/new-practice/project/src/db/homework_13.sql:115: ЗАМЕЧАНИЕ:  ДЗ CHECK отклонил quantity=-5: новая строка в отношении "watch_stock" нарушает ограничение-проверку "watch_stock_quantity_check"
+psql:C:/Works/new-practice/project/src/db/homework_13.sql:125: ЗАМЕЧАНИЕ:  ДЗ FK отклонил book_id=999: INSERT или UPDATE в таблице "book_stock" нарушает ограничение внешнего ключа "book_stock_book_id_fkey"
+psql:C:/Works/new-practice/project/src/db/homework_13.sql:135: ЗАМЕЧАНИЕ:  ДЗ FK отклонил color_id=999: INSERT или UPDATE в таблице "gadget_stock" нарушает ограничение внешнего ключа "gadget_stock_color_id_fkey"
