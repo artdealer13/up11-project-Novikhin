@@ -1,0 +1,37 @@
+# УП.11, пара 2 — установка PostgreSQL
+
+Студент: Максим Новихин, группа ЗИП-1-24, вариант 13 (книги).
+
+## СУБД
+
+- PostgreSQL 16, порт 5432
+- Пользователь `postgres`, пароль `123` (как в рабочей тетради)
+- Инструмент: pgAdmin 4, сервер Local / localhost
+
+Точка входа в GUI: меню «Пуск» → pgAdmin 4.  
+Точка входа в скрипты: `python run_lab.py`
+
+## Как прогнать лабораторную
+
+1. PostgreSQL должен слушать `localhost:5432`.
+2. Из этой папки:
+
+```
+python run_lab.py
+```
+
+Скрипт вызывает `psql`, создаёт `shop_db`, `library_db`, `company_db` и пишет вывод в `results/pair02_output.txt`. Учебная `test_db` создаётся и затем удаляется.
+
+## Файлы SQL
+
+| Файл | База | Содержание |
+|------|------|------------|
+| `sql/01_basics.sql` | postgres | version, дата, время, 2+2, Hello World, CREATE DATABASE test_db |
+| `sql/02_students.sql` | test_db | таблица students, INSERT/SELECT/WHERE/ORDER/UPDATE/DELETE |
+| `sql/06_cleanup_test.sql` | postgres | DROP DATABASE test_db |
+| `sql/03_shop.sql` | postgres | CREATE DATABASE shop_db |
+| `sql/03_shop_tables.sql` | shop_db | товары-книги |
+| `sql/04_library.sql` | postgres | CREATE DATABASE library_db |
+| `sql/04_library_tables.sql` | library_db | книги, WHERE, ORDER BY |
+| `sql/05_company.sql` | postgres | CREATE DATABASE company_db |
+| `sql/05_company_tables.sql` | company_db | departments + employees, JOIN, AVG, UPDATE, DELETE |
