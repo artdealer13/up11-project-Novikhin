@@ -10,7 +10,7 @@
 - Инструмент: pgAdmin 4, сервер Local / localhost
 
 Точка входа в GUI: меню «Пуск» → pgAdmin 4.  
-Точка входа в скрипты: `python run_lab.py 6`
+Точка входа в скрипты: `python run_lab.py 7`
 
 ## Как прогнать лабораторную
 
@@ -18,7 +18,7 @@
 2. Из этой папки:
 
 ```
-python run_lab.py 6
+python run_lab.py 7
 ```
 
 | Пара | База | Тема |
@@ -28,6 +28,7 @@ python run_lab.py 6
 | 4 | constraints_db | CREATE TABLE и ограничения |
 | 5 | types_db | типы данных |
 | 6 | domain_db | анализ предметной области |
+| 7 | normalization_db | нормализация до 3НФ |
 
 С пары 5 тетради — `workbooks/`, SQL — `src/db/`, скриншоты — `screenshots/`. Пара 6: `docs/05_analysis.md` и Draw.io в `docs/diagrams/`.
 

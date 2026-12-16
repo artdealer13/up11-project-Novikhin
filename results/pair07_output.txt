@@ -1,0 +1,145 @@
+===== 06_create_db.sql (postgres) =====
+DROP DATABASE
+CREATE DATABASE
+psql:C:/Works/new-practice/project/src/db/06_create_db.sql:3: ЗАМЕЧАНИЕ:  база данных "normalization_db" не существует, пропускается
+
+===== 06_normalization.sql (normalization_db) =====
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 3
+ id |  name  |   phone   
+----+--------+-----------
+  1 | Иванов | 123-45-67
+  1 | Иванов | 890-12-34
+  2 | Петров | 555-55-55
+(3 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 3
+ order_id | product_id | product_name | quantity 
+----------+------------+--------------+----------
+        1 |         10 | Часы         |        2
+        1 |         20 | Браслет      |        1
+        2 |         10 | Часы         |        1
+(3 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+INSERT 0 3
+INSERT 0 3
+ id |   name    |  category  
+----+-----------+------------
+  1 | Часы      | Наручные
+  2 | Браслет   | Аксессуары
+  3 | Будильник | Настенные
+(3 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 3
+ id |   name    | manufacturer | country 
+----+-----------+--------------+---------
+  1 | Часы      | Восток       | Россия
+  2 | Браслет   | Casio        | Япония
+  3 | Будильник | Восток       | Россия
+(3 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 3
+INSERT 0 2
+ setval 
+--------
+      2
+(1 ������)
+
+INSERT 0 3
+ order_id | order_date | client_name | product_name | category_name | manufacturer_name | country |  price   | quantity 
+----------+------------+-------------+--------------+---------------+-------------------+---------+----------+----------
+        1 | 2026-04-02 | Сидорова    | Кроссовки    | Детская       | Восток            | Россия  |  2190.00 |        1
+        1 | 2026-04-02 | Сидорова    | Сандалии     | Детская       | Casio             | Япония  |  2790.00 |        1
+        2 | 2026-04-05 | Павлова     | Сапоги       | Женская       | Восток            | Россия  | 25000.00 |        1
+(3 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 3
+ id |  name  |  hobby   
+----+--------+----------
+  1 | Иванов | Футбол
+  1 | Иванов | Шахматы
+  2 | Петров | Плавание
+(3 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 2
+INSERT 0 3
+ order_id | product_id | product_name | category_name | quantity 
+----------+------------+--------------+---------------+----------
+        1 |         10 | Часы         | Наручные      |        2
+        1 |         20 | Браслет      | Аксессуары    |        1
+        2 |         10 | Часы         | Наручные      |        1
+(3 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 2
+INSERT 0 3
+INSERT 0 2
+INSERT 0 3
+ order_id | client_name |   client_email   | product_name | country | quantity 
+----------+-------------+------------------+--------------+---------+----------
+        1 | Сидорова    | sidorova@mail.ru | Кроссовки    | Россия  |        1
+        1 | Сидорова    | sidorova@mail.ru | Сандалии     | Япония  |        1
+        2 | Павлова     | pavlova@mail.ru  | Сапоги       | Россия  |        1
+(3 ������)
+
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 2
+INSERT 0 2
+INSERT 0 3
+INSERT 0 2
+ setval 
+--------
+      2
+(1 ������)
+
+INSERT 0 2
+ id | order_date | last_name |       title        |     author     |      genre       | quantity 
+----+------------+-----------+--------------------+----------------+------------------+----------
+  1 | 2026-09-15 | Иванов    | Война и мир        | Л. Н. Толстой  | Русская классика |        2
+  2 | 2026-09-20 | Петрова   | Мастер и Маргарита | М. А. Булгаков | Русская классика |        1
+(2 ������)
+

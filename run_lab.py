@@ -132,11 +132,18 @@ PAIRS = {
             ("domain_db", "src/db/05_domain.sql"),
         ],
     },
+    "7": {
+        "report": "pair07_output.txt",
+        "steps": [
+            ("postgres", "src/db/06_create_db.sql"),
+            ("normalization_db", "src/db/06_normalization.sql"),
+        ],
+    },
 }
 
 
 def main() -> None:
-    pair_id = sys.argv[1] if len(sys.argv) > 1 else "6"
+    pair_id = sys.argv[1] if len(sys.argv) > 1 else "7"
     if pair_id not in PAIRS:
         known = ", ".join(sorted(PAIRS))
         raise SystemExit(f"Нет пары {pair_id}. Доступны: {known}")
