@@ -1,0 +1,138 @@
+===== 08_create_db.sql (postgres) =====
+DROP DATABASE
+CREATE DATABASE
+psql:C:/Works/new-practice/project/src/db/08_create_db.sql:3: ЗАМЕЧАНИЕ:  база данных "dictionaries_db" не существует, пропускается
+
+===== 08_dictionaries.sql (dictionaries_db) =====
+CREATE TABLE
+INSERT 0 5
+ category_id |    name    | subcategory  
+-------------+------------+--------------
+           1 | Наручные   | Механические
+           2 | Наручные   | Кварцевые
+           3 | Настенные  | Классические
+           4 | Аксессуары | Браслеты
+           5 | Аксессуары | Ремешки
+(5 �����)
+
+DO
+CREATE TABLE
+INSERT 0 8
+ size_id | value 
+---------+-------
+       1 |  18.0
+       2 |  19.0
+       3 |  20.0
+       4 |  21.0
+       5 |  22.0
+       6 |  23.0
+       7 |  24.0
+       8 |  25.0
+(8 �����)
+
+DO
+CREATE TABLE
+DO
+DO
+INSERT 0 3
+ product_id |        name        |  price   | quantity | category_id 
+------------+--------------------+----------+----------+-------------
+          3 | Командирские       | 12500.00 |        4 |           1
+          4 | Casio MQ-24        |  3200.00 |       10 |           2
+          5 | Настенные классика |  4500.00 |        3 |           3
+(3 ������)
+
+CREATE TABLE
+INSERT 0 5
+ genre_id |    name    
+----------+------------
+        1 | роман
+        2 | детектив
+        3 | фантастика
+        4 | поэзия
+        5 | детская
+(5 �����)
+
+CREATE TABLE
+INSERT 0 3
+ format_id |    name    
+-----------+------------
+         1 | твёрдый
+         2 | мягкий
+         3 | подарочный
+(3 ������)
+
+DO
+CREATE TABLE
+INSERT 0 3
+ status_id |   name    
+-----------+-----------
+         1 | новый
+         2 | оплачен
+         3 | доставлен
+(3 ������)
+
+CREATE TABLE
+INSERT 0 5
+ color_id |  name   |  code   
+----------+---------+---------
+        1 | чёрный  | #000000
+        2 | белый   | #FFFFFF
+        3 | синий   | #1D4E89
+        4 | зелёный | #0B6E4F
+        5 | золотой | #D6B656
+(5 �����)
+
+DO
+CREATE TABLE
+CREATE TABLE
+INSERT 0 3
+INSERT 0 3
+ brand_id |  name  | country | founded_year 
+----------+--------+---------+--------------
+        1 | Восток | Россия  |         1942
+        2 | Casio  | Япония  |         1946
+        3 | Эксмо  | Россия  |         1991
+(3 ������)
+
+ unit_id |   name    | short_name 
+---------+-----------+------------
+       1 | штука     | шт
+       2 | миллиметр | мм
+       3 | страница  | стр
+(3 ������)
+
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+ faculty_id |          name          
+------------+------------------------
+          1 | Информационные системы
+          2 | Экономика
+(2 ������)
+
+ copy_status_id |   name   
+----------------+----------
+              1 | в зале
+              2 | на руках
+              3 | списан
+(3 ������)
+
+ age_rating_id | name | min_age 
+---------------+------+---------
+             1 | 0+   |       0
+             2 | 12+  |      12
+             3 | 18+  |      18
+(3 ������)
+
+psql:C:/Works/new-practice/project/src/db/08_dictionaries.sql:29: ЗАМЕЧАНИЕ:  UNIQUE отклонил дубликат Наручные/Механические: повторяющееся значение ключа нарушает ограничение уникальности "categories_name_subcategory_key"
+psql:C:/Works/new-practice/project/src/db/08_dictionaries.sql:49: ЗАМЕЧАНИЕ:  CHECK отклонил size value=-5: новая строка в отношении "sizes" нарушает ограничение-проверку "sizes_value_check"
+psql:C:/Works/new-practice/project/src/db/08_dictionaries.sql:68: ЗАМЕЧАНИЕ:  CHECK отклонил price=-100: новая строка в отношении "products" нарушает ограничение-проверку "products_price_check"
+psql:C:/Works/new-practice/project/src/db/08_dictionaries.sql:78: ЗАМЕЧАНИЕ:  CHECK отклонил quantity=-5: новая строка в отношении "products" нарушает ограничение-проверку "products_quantity_check"
+psql:C:/Works/new-practice/project/src/db/08_dictionaries.sql:122: ЗАМЕЧАНИЕ:  CHECK отклонил формат «электронный»: новая строка в отношении "formats" нарушает ограничение-проверку "formats_name_check"
+psql:C:/Works/new-practice/project/src/db/08_dictionaries.sql:160: ЗАМЕЧАНИЕ:  CHECK отклонил code без #: новая строка в отношении "colors" нарушает ограничение-проверку "colors_code_check"
+psql:C:/Works/new-practice/project/src/db/08_dictionaries.sql:197: ЗАМЕЧАНИЕ:  CHECK отклонил founded_year=1700: новая строка в отношении "brands" нарушает ограничение-проверку "brands_founded_year_check"
