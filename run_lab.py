@@ -1,4 +1,10 @@
-"""Запуск SQL пары 2 через psql. Пароль берётся из переменной PGPASSWORD."""
+"""Запуск SQL лабораторных через psql. Пароль берётся из PGPASSWORD.
+
+Примеры:
+    python run_lab.py
+    python run_lab.py 2
+    python run_lab.py 3
+"""
 
 from __future__ import annotations
 
@@ -60,6 +66,8 @@ def run_sql(psql: Path, database: str, sql_file: Path) -> str:
         errors="replace",
     )
     output = completed.stdout
+    if completed.stderr:
+        output = (output + completed.stderr).strip() + "\n"
     if completed.returncode != 0:
         raise RuntimeError(
             f"{sql_file.name} (БД {database}) завершился с ошибкой:\n"
@@ -68,30 +76,62 @@ def run_sql(psql: Path, database: str, sql_file: Path) -> str:
     return output
 
 
+PAIRS = {
+    "2": {
+        "report": "pair02_output.txt",
+        "steps": [
+            ("postgres", "01_basics.sql"),
+            ("test_db", "02_students.sql"),
+            ("postgres", "06_cleanup_test.sql"),
+            ("postgres", "03_shop.sql"),
+            ("shop_db", "03_shop_tables.sql"),
+            ("postgres", "04_library.sql"),
+            ("library_db", "04_library_tables.sql"),
+            ("postgres", "05_company.sql"),
+            ("company_db", "05_company_tables.sql"),
+        ],
+    },
+    "3": {
+        "report": "pair03_output.txt",
+        "steps": [
+            ("postgres", "pair03_01_create_db.sql"),
+            ("practice_db", "pair03_02_schema.sql"),
+            ("practice_db", "pair03_03_queries.sql"),
+            ("practice_db", "pair03_04_homework.sql"),
+        ],
+    },
+    "4": {
+        "report": "pair04_output.txt",
+        "steps": [
+            ("postgres", "pair04_01_create_db.sql"),
+            ("constraints_db", "pair04_02_constraints.sql"),
+            ("constraints_db", "pair04_03_independent.sql"),
+            ("constraints_db", "pair04_04_levels.sql"),
+            ("constraints_db", "pair04_05_library.sql"),
+        ],
+    },
+}
+
+
 def main() -> None:
+    pair_id = sys.argv[1] if len(sys.argv) > 1 else "3"
+    if pair_id not in PAIRS:
+        known = ", ".join(sorted(PAIRS))
+        raise SystemExit(f"Нет пары {pair_id}. Доступны: {known}")
+    pair = PAIRS[pair_id]
     psql = find_psql()
     RESULTS_DIR.mkdir(exist_ok=True)
-    steps = [
-        ("postgres", SQL_DIR / "01_basics.sql"),
-        ("test_db", SQL_DIR / "02_students.sql"),
-        ("postgres", SQL_DIR / "06_cleanup_test.sql"),
-        ("postgres", SQL_DIR / "03_shop.sql"),
-        ("shop_db", SQL_DIR / "03_shop_tables.sql"),
-        ("postgres", SQL_DIR / "04_library.sql"),
-        ("library_db", SQL_DIR / "04_library_tables.sql"),
-        ("postgres", SQL_DIR / "05_company.sql"),
-        ("company_db", SQL_DIR / "05_company_tables.sql"),
-    ]
     print(f"psql: {psql}")
-    print(f"подключение: {USER}@{HOST}:{PORT}, пароль из тетради")
+    print(f"пара {pair_id}, {USER}@{HOST}:{PORT}")
     chunks = []
-    for database, sql_file in steps:
+    for database, filename in pair["steps"]:
+        sql_file = SQL_DIR / filename
         print(f"— {sql_file.name} → {database}")
         text = run_sql(psql, database, sql_file)
         chunks.append(f"===== {sql_file.name} ({database}) =====\n{text}")
         print(text.rstrip())
     report = "\n".join(chunks)
-    out_path = RESULTS_DIR / "pair02_output.txt"
+    out_path = RESULTS_DIR / pair["report"]
     out_path.write_text(report, encoding="utf-8")
     print(f"Отчёт: {out_path}")
 
