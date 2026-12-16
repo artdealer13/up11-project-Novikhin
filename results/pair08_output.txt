@@ -1,0 +1,52 @@
+===== 07_create_db.sql (postgres) =====
+DROP DATABASE
+CREATE DATABASE
+psql:C:/Works/new-practice/project/src/db/07_create_db.sql:3: ЗАМЕЧАНИЕ:  база данных "analysis_db" не существует, пропускается
+
+===== 07_schemas.sql (analysis_db) =====
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 2
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 3
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 2
+ table_schema | table_name  
+--------------+-------------
+ s1           | orders_full
+ s3           | order_items
+ s3           | orders
+ s3           | products
+ s3           | roles
+ s3           | sizes
+ s3           | stock_items
+ s3           | users
+(8 �����)
+
+ rows_s1 
+---------
+       2
+(1 ������)
+
+ users_s3 
+----------
+        1
+(1 ������)
+
+ order_id |  login  |  product_name   | quantity |  price   
+----------+---------+-----------------+----------+----------
+        1 | client1 | Часы «Классика» |        1 | 15000.00
+        1 | client1 | Браслет         |        1 |  2790.00
+(2 ������)
+
