@@ -10,7 +10,7 @@
 - Инструмент: pgAdmin 4, сервер Local / localhost
 
 Точка входа в GUI: меню «Пуск» → pgAdmin 4.  
-Точка входа в скрипты: `python run_lab.py 4`
+Точка входа в скрипты: `python run_lab.py 5`
 
 ## Как прогнать лабораторную
 
@@ -21,6 +21,7 @@
 python run_lab.py 2
 python run_lab.py 3
 python run_lab.py 4
+python run_lab.py 5
 ```
 
 | Пара | База | Тема |
@@ -28,6 +29,9 @@ python run_lab.py 4
 | 2 | shop_db, library_db, company_db | установка PostgreSQL, базовый SQL |
 | 3 | practice_db | SELECT, WHERE, ORDER BY |
 | 4 | constraints_db | CREATE TABLE и ограничения |
+| 5 | types_db | типы данных |
+
+С пары 5 тетради лежат в `workbooks/`, SQL — в `src/db/`, скриншоты — в `screenshots/para-05/`.
 
 ## Файлы SQL
 

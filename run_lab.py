@@ -44,6 +44,14 @@ def shutil_which(name: str) -> str | None:
     return which(name)
 
 
+def resolve_sql(filename: str) -> Path:
+    """Файл из sql/ или путь от корня проекта (src/db/...)."""
+    rooted = ROOT / filename
+    if rooted.exists():
+        return rooted
+    return SQL_DIR / filename
+
+
 def run_sql(psql: Path, database: str, sql_file: Path) -> str:
     env = os.environ.copy()
     env["PGPASSWORD"] = PASSWORD
@@ -110,11 +118,18 @@ PAIRS = {
             ("constraints_db", "pair04_05_library.sql"),
         ],
     },
+    "5": {
+        "report": "pair05_output.txt",
+        "steps": [
+            ("postgres", "src/db/04_create_db.sql"),
+            ("types_db", "src/db/04_data_types.sql"),
+        ],
+    },
 }
 
 
 def main() -> None:
-    pair_id = sys.argv[1] if len(sys.argv) > 1 else "3"
+    pair_id = sys.argv[1] if len(sys.argv) > 1 else "5"
     if pair_id not in PAIRS:
         known = ", ".join(sorted(PAIRS))
         raise SystemExit(f"Нет пары {pair_id}. Доступны: {known}")
@@ -125,7 +140,7 @@ def main() -> None:
     print(f"пара {pair_id}, {USER}@{HOST}:{PORT}")
     chunks = []
     for database, filename in pair["steps"]:
-        sql_file = SQL_DIR / filename
+        sql_file = resolve_sql(filename)
         print(f"— {sql_file.name} → {database}")
         text = run_sql(psql, database, sql_file)
         chunks.append(f"===== {sql_file.name} ({database}) =====\n{text}")
